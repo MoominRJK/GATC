@@ -1,0 +1,147 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>{% block head_title %}{% endblock %}</title>
+  {% block extra_head %}
+  {% endblock %}
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css">
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/mdb.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/style.min.css' %}" rel="stylesheet">
+  <style type="text/css">
+    html,
+    body,
+    header,
+    .carousel {
+      height: 60vh;
+    }
+
+    @media (max-width: 740px) {
+
+      html,
+      body,
+      header,
+      .carousel {
+        height: 100vh;
+      }
+    }
+
+    @media (min-width: 800px) and (max-width: 850px) {
+
+      html,
+      body,
+      header,
+      .carousel {
+        height: 100vh;
+      }
+    }
+
+    .mega_menu{
+      background: #8CBA29;
+    }
+
+
+    .mega_menu ul li .sub_menu{
+      position: absolute;
+      background: #2c2c2c;
+      left: 0;
+      top: 40px;
+      padding: 5px 5px;
+      display: flex;
+      visibility: hidden;
+    }
+
+
+    .mega_menu ul li:hover{
+      background: #f8f8fa;
+    }
+
+    .mega_menu ul li:hover a{
+      color: #ca914e;
+    }
+
+    .mega_menu ul li:hover .sub_menu{
+      visibility: visible;
+    }
+
+    .mega_menu ul li .sub_menu .col img{
+      margin-top: 30px;
+      margin-left: 5px;
+      width: 250px;
+      height: 180px;
+      display: block;
+    }
+
+    .mega_menu ul li .sub_menu p{
+      color: #fff;
+      margin-top: 10px;
+      margin-bottom: 0px;
+      font-size: 14px;
+    }
+
+    .mega_menu ul li .sub_menu h4{
+      color: #ca914e;
+    }  
+    
+
+  </style>
+  <script>
+    $(function(){
+    $('a[href*="#"]').on('click', function(e) {
+        e.preventDefault()
+    	
+       $('body, main').animate(
+            {
+            scrollTop: $($(this).attr('href')).offset().top,
+            },
+            500,
+            'linear'
+        )
+        oldObjChild=$('.active > a'); //gets active nav-item child nav-link
+        oldObj = $('.active'); //gets the active nav-item
+        oldObj.removeClass('active'); //remove active from old nav-item
+        oldObjChild.css('background-color','transparent'); //clear old active nav-item and nav-link style for bg color
+        $(this).parent().addClass('active'); //set the active class on the nav-item that called the function
+        $(this).css('background-color','red'); //set active clas background to red
+      });
+    });
+  </script>
+</head>
+
+{% include "navbar.html" %}
+
+<body style="background-image: url('/media/yl.jpeg');background-size: 100% 100%; background-repeat: repeat-y; display: flex; flex-direction: column; min-height: 100vh;">
+
+    <div class="bg" >
+    <div class="mt-5 pt-4">
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {% endfor %}
+    {% endif %}
+    </div>
+
+    {% block content %}
+    {% endblock content %}
+
+    {% block extra_body %}
+    {% endblock %}
+
+    {% include "footer.html" %}
+    {% include "scripts.html" %}
+
+    {% block extra_scripts %}
+    {% endblock extra_scripts %}
+  </div>
+</body>
+</html>

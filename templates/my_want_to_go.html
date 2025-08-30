@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main>
+    <div class="container">
+
+    <div class="table-responsive text-nowrap">
+    <h2>My Places</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Title</th>
+            <th scope="col">Address</th>
+            <th class='text-right' scope="col">Map</th>
+            <th class='text-right' scope="col">Remove</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for wanttogo_item in object.items.all %}
+        <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td>{{ wanttogo_item.item.title }}</td>
+            <td>{{ wanttogo_item.item.address }} {{ wanttogo_item.item.city }}, GA {{ wanttogo_item.item.zip }}</td>
+            <td>
+                <a style='color: red;' href="https://maps.google.com/?q= {{ wanttogo_item.item.address }}, {{ wanttogo_item.item.city }}, GA, {{ wanttogo_item.item.zip }}" target="_blank">
+                    <i class="fas fa-map-marked-alt float-right"></i>
+                </a>
+            </td>          
+            <td>
+            <a style='color: red;' href="{% url 'core:remove-from-want-to-go' wanttogo_item.item.slug %}">
+                <i class="fas fa-trash float-right"></i>
+            </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan='5'>Your want to go is empty</td>
+        </tr>
+        <tr>
+            <td colspan="5">
+            <a class='btn btn-primary float-right' href='/find/'>Continue searching</a>
+            </td>
+        </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="5">
+            <a class='btn btn-warning float-right ml-2' href="javascript:if(window.print)window.print()">Print your list</a>
+            <a class='btn btn-primary float-right' href='/find/'>Continue searching</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    </div>
+
+    </div>
+  </main>
+
+{% endblock content %}
+
+

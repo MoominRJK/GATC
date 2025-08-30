@@ -1,0 +1,216 @@
+{% load cart_template_tags %}
+
+<!-- Navbar -->
+<nav class="navbar fixed-top navbar-expand-lg navbar-light mega_menu">
+  <!-- Container wrapper -->
+  <div class="container-fluid white ">
+    <!-- Toggle button -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-mdb-toggle="collapse"
+      data-mdb-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Collapsible wrapper -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <!-- Navbar brand -->
+      <a class="navbar-brand text-white mt-lg-0" href="#">
+        <a class="navbar-brand text-white" href="/">GA TOURISM CENTER</a>
+        <!-- <img
+          src="https://mdbcdn.b-cdn.net/img/logo/mdb-transaprent-noshadows.webp"
+          height="15"
+          alt="MDB Logo"
+          loading="lazy"
+        /> -->
+      </a>
+      <!-- Left links -->
+      <ul class="navbar-nav me-auto mt-1 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/news/">News</a>
+          <div class="sub_menu">
+              <div class="col">               
+                <a class="nav-link" href="/news/"><img src="/media/brasstown-bald.jpeg" alt="news"><p>News</p></a>
+              </div>
+            </div>  
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/attraction/">Attractions</a>
+          <div class="sub_menu">
+              <div class="col">
+                <a class="nav-link" href="/region/A"><img src="/media/cocacola.jpeg" alt="metro_atlanta"><p>Metro Atlanta</p></a>
+              </div>
+              <div class="col">
+                
+                <a class="nav-link" href="/region/N"><img src="/media/blueridge.jpeg" alt="north_georgia"><p>Northern Georgia</p></a>
+              </div>
+              <div class="col">
+                <a class="nav-link" href="/region/S"><img src="/media/riverQuarium.jpeg" alt="south_georgia"><p>Southern Georgia</p></a>
+              </div>
+              <div class="col">               
+                <a class="nav-link" href="/region/E"><img src="/media/driftwood.jpeg" alt="eastern_georgia"><p>Eastern Georgia</p></a>
+              </div>
+              <div class="col">              
+                <a class="nav-link" href="/region/W"><img src="/media/providenceCanyon.jpeg" alt="western_georgia"><p>Western Georgia</p></a>
+              </div>
+            </div>   
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/restaurant/">Food</a>
+          <div class="sub_menu">
+              <div class="col">                
+                <a class="nav-link" href="/type/LO"><img src="/media/nicnormans.jpeg" alt="local"><p>Local</p></a>
+              </div>
+              <div class="col">               
+                <a class="nav-link" href="/type/ME"><img src="/media/treylorpark.jpeg" alt="mexican"><p>Mexican</p></a>
+              </div>
+              <div class="col">               
+                <a class="nav-link" href="/type/ER"><img src="/media/circa1875.jpeg" alt="european"><p>European</p></a>
+              </div>
+              <div class="col">              
+                <a class="nav-link" href="/type/AA"><img src="/media/mito.jpeg" alt="asia"><p>Asian</p></a>
+              </div>
+            </div>   
+
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Accommodation</a>
+          <div class="sub_menu">
+              <div class="col">               
+                <a class="nav-link" href="/hotel/"><img src="/media/hotel.jpeg" alt="hotel"><p>Hotel</p></a>
+              </div>
+              <div class="col">               
+                <a class="nav-link" href="/homestay/"><img src="/media/airbnb.jpeg" alt="homestay"><p>Homestay</p></a>
+              </div>
+            </div>   
+
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/shopping/">Shopping</a>
+          <div class="sub_menu">
+              <div class="col">               
+                <a class="nav-link" href="/type/ML"><img src="/media/lenox.jpeg" alt="mall"><p>Mall</p></a>
+              </div>
+              <div class="col">               
+                <a class="nav-link" href="/type/OL"><img src="/media/north-georgia-premium-outlets.jpeg" alt="outlet"><p>Outlet</p></a>
+              </div>
+            </div>   
+
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/attraction/">Travel Guide</a>
+          <div class="sub_menu">
+              <div class="col">               
+                <a class="nav-link" href="/arrival/"><img src="/media/arrival.jpeg" alt="arrival"><p>Arrival & Departure</p></a>
+              </div>
+              <div class="col">                
+                <a class="nav-link" href="/transport/"><img src="/media/trans.jpeg" alt="transports"><p>Transports</p></a>
+              </div>
+              <div class="col">               
+                <a class="nav-link" href="/travel_info/"><img src="/media/travelInfo.jpg" alt="travel_info"><p>Travel Info</p></a>
+              </div>
+            </div>   
+        </li>
+      </ul>
+      <!-- Left links -->
+    </div>
+    <!-- Collapsible wrapper -->
+
+    <!-- Right elements -->
+    <div class="d-flex align-items-center">
+      <form action="/all/" class="form-inline">
+        <div class="input-group md-form form-sm form-2 pl-0 mr-3">
+          <input class="form-control my-0 py-1 amber-border" name="q" type="text" placeholder="Search" aria-label="Search">
+          <div class="input-group-append">
+            <span class="input-group-text amber lighten-3" id="basic-text1"><i class="fas fa-search text-grey"
+                aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </form>
+
+      <ul class="navbar-nav nav-flex-icons">
+        {% if request.user.is_authenticated %}
+        <li class="nav-item">
+          <a href="{% url 'core:my-want-to-go' %}" class="nav-link waves-effect">
+            <i class="fas fa-umbrella-beach"></i>
+            <span class="badge rounded-pill badge-notification bg-danger">{{ request.user|cart_item_count }} </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link waves-effect" href="{% url 'account_logout' %}">
+            <span class="clearfix d-none d-sm-inline-block"> Logout </span>
+          </a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link waves-effect" href="{% url 'account_login' %}">
+            <span class="clearfix d-none d-sm-inline-block"> Login </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link waves-effect" href="{% url 'account_signup' %}">
+            <span class="clearfix d-none d-sm-inline-block"> Signup </span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+
+      <!-- Notifications -->
+      <!-- <div class="dropdown">
+        <a
+          class="text-reset me-3 hidden-arrow"
+          href="{% url 'core:my-want-to-go' %}"
+          id="navbarDropdownMenuLink"
+          role="button"
+          
+          aria-expanded="false"
+        >
+          <i class="fas fa-umbrella-beach"></i>
+          <span class="badge rounded-pill badge-notification bg-danger">{{ request.user|cart_item_count }} </span>
+        </a>
+
+      </div>
+      
+      <div class="dropdown">
+        <a
+          class="dropdown-toggle d-flex align-items-center hidden-arrow"
+          href="#"
+          id="navbarDropdownMenuAvatar"
+          role="button"
+          data-mdb-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <img
+            src="https://mdbcdn.b-cdn.net/img/new/avatars/2.webp"
+            class="rounded-circle"
+            height="25"
+            alt="Black and White Portrait of a Man"
+            loading="lazy"
+          />
+        </a>
+        <ul
+          class="dropdown-menu dropdown-menu-end"
+          aria-labelledby="navbarDropdownMenuAvatar"
+        >
+          <li>
+            <a class="dropdown-item" href="#">My profile</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="#">Settings</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="#">Logout</a>
+          </li>
+        </ul> 
+      </div>-->
+    </div>
+    <!-- Right elements -->
+  </div>
+  <!-- Container wrapper -->
+</nav>
+<!-- Navbar -->

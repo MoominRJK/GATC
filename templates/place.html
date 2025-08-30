@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  <main class="mt-5 pt-4">
+    <div class="container dark-grey-text mt-5">
+
+      <!--Grid row-->
+      <div class="row wow fadeIn">
+
+        <!--Grid column-->
+        <div class="col-md-6 mb-4">
+
+          <img src="{{ object.image.url }}" class="img-fluid" alt="" style="width:100%; height:auto">
+
+        </div>
+        <!--Grid column-->
+
+        <!--Grid column-->
+        <div class="col-md-6 mb-4">
+
+          <!--Content-->
+          <div class="p-4">
+
+
+            <p class="lead font-weight-bold">{{ object.title }} </p>
+
+            <p>{{ object.description }}</p>  
+
+ 
+            <p>{{ object.address }} {{ object.city }}, GA {{ object.zip }}</p>  
+          
+
+            <a href="{{ object.get_add_to_want_to_go_url }}" class="btn btn-primary btn-md my-0 p">
+              Save
+            </a>
+
+            <a href="{{ object.link }}" target="_blank" class="btn btn-warning btn-md my-0 p">
+              Website
+            </a>
+
+          </div>
+          <!--Content-->
+
+        </div>
+        <!--Grid column-->
+
+      </div>
+      <!--Grid row-->
+
+      <hr>
+
+      <!--Grid row-->
+      <div class="row d-flex justify-content-center wow fadeIn">
+
+        <!--Grid column-->
+        <div class="col-md-6 text-center">
+          <h4 class="my-4 h4">People are also interested</h4>
+        </div>
+        <!--Grid column-->
+
+      </div>
+      <!--Grid row-->
+
+      <section class="text-center ml-5 mb-5 ml-5">
+
+        <div class="row wow fadeIn">
+          <div class="row row-cols-1 row-cols-md-3 g-4">
+          {% for item in object_list %}
+            <div class="col mb-5" >
+            <div class="card h-100" style="width: 25rem;">
+                <a href="{{ item.get_absolute_url }}">
+                <img src="{{ item.image.url }}" class="card-img-top" style='height:250px;'>         
+                  <div class="mask rgba-white-slight"></div>
+                </a>
+              <div class="card-body text-center">
+                <h5 class="card-title dark-grey-text"> <a href="{{ item.get_absolute_url }}"{{item.title}}>{{ item.title }}</a></h5>
+                  <p class="card-text">
+                    {{item.description}}
+                  </p>
+              </div>
+              <div class="card-footer">
+                <small class="text-muted mr-3">Rating: {{item.rating}}</small>
+                <small class="text-muted">Likes: {{item.likes}}</small>
+                <small class="text-muted ml-3">Views: {{item.views}}</small>
+              </div>
+
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+{% endblock content %}
